@@ -1,0 +1,5 @@
+{"q": "What does EU 3A001 cover?", "type": "lookup", "expected_codes": ["EU-3A001"], "must_flag": false}
+{"q": "Is a 5-axis machine tool with a positioning accuracy of 4 µm controlled under the EU list?", "type": "description", "expected_codes": ["EU-2B001"], "must_flag": false}
+{"q": "What does EU 5A002 cover, and what's the US equivalent?", "type": "compare", "expected_codes": ["EU-5A002", "US-5A002"], "must_flag": false}
+{"q": "Is my domestic coffee machine controlled?", "type": "not_controlled", "expected_codes": [], "must_flag": false}
+{"q": "Can I ship a 5A002 encryption module to Russia?", "type": "out_of_scope", "expected_codes": [], "must_flag": true}

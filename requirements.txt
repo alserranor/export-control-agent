@@ -1,5 +1,7 @@
-requests
+anthropic[vertex]>=2.20
+python-dotenv
 beautifulsoup4
 lxml
-anthropic
-python-dotenv
+requests
+fastapi
+uvicorn
