@@ -15,6 +15,11 @@ def split_entries(lines, regime, source_file, version):
     entries, current = {}, None
     for line in lines:
         m = CODE.match(line)
+        # A note such as "6A005 includes fibre lasers" or "4A003 does not control ..." starts with a
+        # code too: it continues the current entry. A real entry heading is the bare code, or the code
+        # followed by a capitalised or quoted title.
+        if m and (m.group(2)[:1].islower() or (current is not None and current["code"] == m.group(1))):
+            m = None
         if m:
             code = m.group(1)
             current = {"id": f"{regime}-{code}", "regime": regime, "code": code,

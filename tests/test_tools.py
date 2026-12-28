@@ -1,8 +1,6 @@
 """Offline tests: no API calls, no cost. Run: pytest -q"""
 import json
 
-import pytest
-
 from agent.tools import TOOLS, all_ids, compare_entries, get_entry, run_tool, search_entries
 
 
@@ -17,10 +15,9 @@ def test_search_finds_machine_tools():
     assert "2B001" in codes
 
 
-@pytest.mark.xfail(reason="known search weakness: remove this mark once fixed")
 def test_search_ranks_2b001_for_plain_description():
-    # Known weakness (Dec 2026): "machine tool positioning accuracy" puts 2B001 9th, behind 2B201.
-    # Session 1 stretch: improve agent/search.py until this passes, then keep it as a regression test.
+    # Regression test: 2B001 used to rank 9th here because the parser cut entries at notes such as
+    # "2B001 does not control ..." (fixed 28 Dec 2026 in scripts/parse_sources.py).
     codes = [r["code"] for r in search_entries("machine tool positioning accuracy", "EU", 5)["results"]]
     assert "2B001" in codes
 
