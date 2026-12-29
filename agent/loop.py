@@ -23,17 +23,18 @@ class AgentResult:
     output_tokens: int = 0
     seconds: float = 0.0
     stop: str = ""                                    # "end_turn", "tool_limit", "max_tokens", "refusal"...
+    model: str = ""
 
     @property
     def cost_usd(self):
-        return config.cost_usd(config.MODEL, self.input_tokens, self.output_tokens)
+        return config.cost_usd(self.model or config.MODEL, self.input_tokens, self.output_tokens)
 
 
 def run_agent(question, client=None, model=None, max_tool_calls=None, verbose=False):
     client = client or config.get_client()
     model = model or config.MODEL
     max_tool_calls = max_tool_calls or config.MAX_TOOL_CALLS
-    result = AgentResult(answer="")
+    result = AgentResult(answer="", model=model)
     messages = [{"role": "user", "content": question}]
     start = time.time()
 

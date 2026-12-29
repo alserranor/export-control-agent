@@ -31,14 +31,19 @@ Claude never sees the regulation text directly, only what the tools return, so e
 ## Run it
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate      # Python 3.10+
+python3 --version                                        # needs 3.10+; macOS's built-in python3 may be 3.9
+python3 -m venv .venv && source .venv/bin/activate       # if too old: brew install python@3.12 && python3.12 -m venv .venv
 pip install -r requirements-dev.txt
 cp .env.example .env                                     # add your ANTHROPIC_API_KEY
+python scripts/check_setup.py                            # free: checks Python, packages, data, .env
 pytest -q                                                # offline tests, no API cost
 python -m agent.loop "What does EU 5A002 cover, and what's the US equivalent?"
+python -m evals.run_evals --dry-run                      # free: checks the eval plumbing
 python -m evals.run_evals --only 3                       # cheap smoke test, then the full set
 uvicorn app.main:app --reload                            # web page on http://127.0.0.1:8000
 ```
+
+Vertex AI and Cloud Run: see [docs/deploy.md](docs/deploy.md).
 
 ## Design decisions
 

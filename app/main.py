@@ -21,8 +21,9 @@ def ask(body: Ask):
             "seconds": r.seconds}
 
 
-@app.get("/healthz")
-def healthz():
+# Not /healthz: Cloud Run reserves some paths ending in "z" (cloud.google.com/run/docs/issues).
+@app.get("/health")
+def health():
     return {"ok": True}
 
 
