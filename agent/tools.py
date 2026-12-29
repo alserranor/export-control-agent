@@ -86,18 +86,25 @@ def search_entries(query, regime="both", limit=5):
 
 
 def get_entry(regime, code):
-    # TODO(session 1): look the entry up in _index() with (regime.upper(), code.upper()).
-    # If missing, return {"error": f"No {regime} entry {code}"} so Claude knows (never raise).
-    # If found, return id, regime, code, title, version, source_file and the text cut to
-    # ENTRY_CHARS, plus "truncated": True/False.
-    raise NotImplementedError("session 1")
+    # An unknown code is returned as an error dict, not raised: Claude reads it and searches again.
+    e = _index().get((regime.upper(), code.strip().upper()))
+    if e is None:
+        return {"error": f"No {regime} entry {code}. Search first to find valid codes."}
+    return {"id": e["id"], "regime": e["regime"], "code": e["code"], "title": e["title"],
+            "version": e["version"], "source_file": e["source_file"],
+            "text": e["text"][:ENTRY_CHARS], "truncated": len(e["text"]) > ENTRY_CHARS}
 
 
 def compare_entries(code):
-    # TODO(session 1): fetch ("EU", code) and ("US", code) from _index().
-    # Return {"code": ..., "EU": {...} or "no counterpart", "US": {...} or "no counterpart"},
-    # each side with id, title, version and text cut to COMPARE_CHARS.
-    raise NotImplementedError("session 1")
+    # Both lists share the numbering (Wassenaar), so the same code is the natural counterpart.
+    code = code.strip().upper()
+    out = {"code": code}
+    for regime in ("EU", "US"):
+        e = _index().get((regime, code))
+        out[regime] = "no counterpart" if e is None else {
+            "id": e["id"], "title": e["title"], "version": e["version"],
+            "text": e["text"][:COMPARE_CHARS], "truncated": len(e["text"]) > COMPARE_CHARS}
+    return out
 
 
 def flag_for_review(reason):
